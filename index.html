@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mood Tracker</title>
+<title>Mood Tracker Widget</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,91 +28,81 @@
   }
 
   *{box-sizing:border-box;}
-  body{
+  html,body{
     margin:0;
-    background:var(--cream);
+    background:transparent;
     font-family:'Jost',sans-serif;
     color:var(--ink);
-    padding:18px;
-    font-size:14px;
+    font-size:11px;
   }
+  body{ padding:0; }
   .app{
-    max-width:700px;
+    width:100%;
+    max-width:340px;
     margin:0 auto;
     background:var(--cream);
     border:1px solid var(--gold-line);
-    border-radius:6px;
-    padding:22px;
+    border-radius:10px;
+    padding:10px 11px 9px;
   }
+
   .masthead{
     text-align:center;
-    margin-bottom:16px;
+    margin-bottom:4px;
   }
   .masthead .focus-label{
-    font-size:10px;
-    letter-spacing:2.5px;
+    font-size:6.5px;
+    letter-spacing:1.6px;
     color:var(--ink-soft);
   }
   .masthead .focus-word{
     font-family:'Caveat',cursive;
-    font-size:24px;
+    font-size:14px;
     color:var(--ink);
     outline:none;
-  }
-  .masthead .heart-inline{
-    display:inline-block;
-    margin-top:1px;
-    color:var(--ink-soft);
-    font-size:13px;
-  }
-
-  .panel{
-    border:1px solid var(--gold-line);
-    border-radius:6px;
-    padding:18px;
-    position:relative;
-    background:var(--cream);
+    line-height:1.1;
   }
 
   .panel-header{
     display:flex;
     justify-content:space-between;
-    align-items:flex-start;
-    margin-bottom:4px;
+    align-items:center;
+    margin-bottom:1px;
   }
   .panel-header h1{
     font-family:'Playfair Display',serif;
-    font-size:18px;
-    letter-spacing:0.6px;
+    font-size:10.5px;
+    letter-spacing:0.3px;
     margin:0;
     display:flex;
     align-items:center;
-    gap:6px;
-  }
-  .panel-header h1 .spark{font-size:12px; color:var(--gold);}
-
-  .heart-btn{
-    background:none;
-    border:none;
-    cursor:pointer;
-    color:var(--ink-soft);
-    padding:3px;
-    transition:transform .15s ease, color .15s ease;
-  }
-  .heart-btn:hover{ color:#8a3d3d; transform:scale(1.12); }
-  .heart-btn svg{ width:17px; height:17px; display:block; }
-
-  .subtitle{
-    color:var(--ink-soft);
-    font-size:12px;
-    margin:2px 0 10px;
+    gap:3px;
     outline:none;
   }
-  .hr-deco{
-    display:flex; align-items:center; gap:8px;
+  .panel-header h1 .spark{font-size:8px; color:var(--gold);}
+
+  .heart-btn{
+    background:var(--cream-2);
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
     color:var(--gold);
-    margin:4px 0 14px;
-    font-size:12px;
+    width:20px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+    transition:transform .15s ease, color .15s ease, background .15s ease;
+  }
+  .heart-btn:hover{ color:#fff; background:#8a3d3d; transform:scale(1.08); }
+  .heart-btn svg{ width:10px; height:10px; display:block; }
+
+  .hr-deco{
+    display:flex; align-items:center; gap:5px;
+    color:var(--gold);
+    margin:4px 0 6px;
+    font-size:8px;
   }
   .hr-deco::before, .hr-deco::after{
     content:"";
@@ -121,125 +111,129 @@
     background:var(--gold-line);
   }
 
-  .box{
-    border:1px solid var(--gold-line);
-    border-radius:6px;
-    padding:13px;
-    background:rgba(255,255,255,0.25);
-  }
-
-  .box-title{
-    font-size:9px;
-    letter-spacing:1.6px;
-    color:var(--ink-soft);
-    margin-bottom:11px;
+  /* MONTH SELECTOR */
+  .month-select-row{
     display:flex;
     align-items:center;
-    gap:5px;
+    justify-content:space-between;
+    margin-bottom:6px;
   }
-
-  /* MOOD GRID */
-  .mood-table{
-    width:100%;
-    border-collapse:separate;
-    border-spacing:4px;
-  }
-  .mood-table th{
-    font-weight:500;
-    font-size:9px;
-    letter-spacing:0.6px;
-    color:var(--ink-soft);
-    padding-bottom:4px;
-  }
-  .mood-table td.row-label{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:11px;
-    white-space:nowrap;
-    padding-right:6px;
-  }
-  .row-dot{
-    width:19px; height:19px;
+  .month-nav{
+    background:var(--cream-2);
+    border:none;
     border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size:10px;
+    width:16px;
+    height:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    color:var(--ink-soft);
+    font-size:9px;
     flex:none;
   }
-  .mood-cell{
-    width:20px; height:20px;
-    border-radius:5px;
-    cursor:pointer;
-    border:none;
-    padding:0;
-    transition:transform .1s ease, filter .15s ease;
-  }
-  .mood-cell:hover{ filter:brightness(0.93); transform:scale(1.06); }
-
-  .legend{
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    margin-top:13px;
-    padding-top:10px;
-    border-top:1px solid var(--gold-line);
+  .month-nav:hover{ background:var(--gold-line); }
+  .month-current{
+    font-family:'Playfair Display',serif;
     font-size:11px;
+    letter-spacing:1px;
+    color:var(--ink);
   }
-  .legend-item{ display:flex; align-items:center; gap:5px; }
-  .legend-dot{ width:9px; height:9px; border-radius:50%; }
 
-  /* YEARLY SUMMARY */
-  .yearly-summary{ margin-top:18px; }
-  .resumen-title{
-    font-size:9px; letter-spacing:1.6px; color:var(--ink-soft);
-    margin-bottom:9px;
+  /* MOOD PICKER - compact horizontal row for current month */
+  .mood-picker{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    gap:3px;
+    margin-bottom:6px;
   }
-  .resumen-grid{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:7px;
-  }
-  @media (max-width:520px){ .resumen-grid{grid-template-columns:repeat(2,1fr);} }
-  .resumen-card{
-    border:1px solid var(--gold-line);
+  .mood-option{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    padding:4px 2px;
     border-radius:6px;
+    cursor:pointer;
+    border:1px solid transparent;
+    background:transparent;
+    font-family:'Jost',sans-serif;
+    font-size:6.5px;
+    letter-spacing:0.2px;
+    color:var(--ink);
     text-align:center;
-    padding:9px 4px;
+    transition:background .12s ease, border-color .12s ease;
   }
-  .resumen-card .rc-face{ font-size:13px; }
-  .resumen-card .rc-num{
+  .mood-option .dot{
+    width:9px; height:9px;
+    border-radius:50%;
+    flex:none;
+  }
+  .mood-option:hover{ background:var(--cream-2); }
+  .mood-option.active{
+    border-color:var(--gold-line);
+    font-weight:500;
+  }
+
+  /* MINI YEAR STRIP */
+  .year-strip{
+    display:flex;
+    gap:2px;
+    margin-bottom:7px;
+  }
+  .year-strip .cell{
+    flex:1;
+    height:14px;
+    border-radius:3px;
+    cursor:pointer;
+    position:relative;
+  }
+  .year-strip .cell.current-marker::after{
+    content:"";
+    position:absolute;
+    bottom:-4px;
+    left:50%;
+    transform:translateX(-50%);
+    width:3px; height:3px;
+    border-radius:50%;
+    background:var(--ink);
+  }
+
+  /* SUMMARY ROW */
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:3px;
+    padding-top:6px;
+    border-top:1px solid var(--gold-line);
+  }
+  .summary-item{
+    flex:1;
+    text-align:center;
+  }
+  .summary-item .s-emoji{ font-size:9px; }
+  .summary-item .s-num{
     font-family:'Playfair Display',serif;
-    font-size:19px;
-    margin:4px 0 1px;
+    font-size:11px;
+    margin:1px 0 0;
   }
-  .resumen-card .rc-label{
-    font-size:7px;
-    letter-spacing:0.6px;
+  .summary-item .s-label{
+    font-size:5px;
+    letter-spacing:0.3px;
     color:var(--ink-soft);
-  }
-  .resumen-card .rc-pct{ font-size:10px; margin-top:4px; }
-
-  footer.quote{
-    margin-top:18px;
-    text-align:center;
-    padding:11px;
-    border:1px solid var(--gold-line);
-    border-radius:6px;
-    font-family:'Playfair Display',serif;
-    font-style:italic;
-    font-size:12px;
-    outline:none;
   }
 
   .toast{
     position:fixed;
-    bottom:20px; left:50%;
+    bottom:10px; left:50%;
     transform:translateX(-50%) translateY(20px);
     background:var(--ink);
     color:#fff;
-    padding:8px 15px;
-    border-radius:20px;
-    font-size:11px;
+    padding:6px 12px;
+    border-radius:16px;
+    font-size:9px;
     opacity:0;
     pointer-events:none;
     transition:opacity .2s ease, transform .2s ease;
@@ -255,35 +249,27 @@
   <div class="masthead">
     <div class="focus-label">FOCUSED ON</div>
     <div class="focus-word" contenteditable="true" id="focusWord">my best self</div>
-    <div class="heart-inline">♡</div>
   </div>
 
-  <section class="panel">
-    <div class="panel-header">
-      <h1><span id="moodTitle" contenteditable="true">MOOD TRACKER</span> <span class="spark">✦</span></h1>
-      <button class="heart-btn" id="resetMoodBtn" title="Reset this year's mood tracker">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.1 2.3 4.5 6 4c2.2-.3 4 1 6 3.2C14 5 15.8 3.7 18 4c3.7.5 5.5 4.1 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
-      </button>
-    </div>
-    <div class="subtitle" contenteditable="true" id="moodSubtitle">This year, my energy is my guide.</div>
-    <div class="hr-deco">✦</div>
+  <div class="panel-header">
+    <h1 contenteditable="true" id="moodTitle">MOOD TRACKER <span class="spark">✦</span></h1>
+    <button class="heart-btn" id="resetMoodBtn" title="Reset this year's tracker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.1 2.3 4.5 6 4c2.2-.3 4 1 6 3.2C14 5 15.8 3.7 18 4c3.7.5 5.5 4.1 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+    </button>
+  </div>
+  <div class="hr-deco">✦</div>
 
-    <div class="box">
-      <div class="box-title">MY MOOD BY MONTH</div>
-      <div style="overflow-x:auto;">
-        <table class="mood-table" id="moodTable"></table>
-      </div>
-    </div>
+  <div class="month-select-row">
+    <button class="month-nav" id="prevMonth">‹</button>
+    <div class="month-current" id="monthLabel">ENE</div>
+    <button class="month-nav" id="nextMonth">›</button>
+  </div>
 
-    <div class="legend" id="legend"></div>
+  <div class="mood-picker" id="moodPicker"></div>
 
-    <div class="yearly-summary">
-      <div class="resumen-title">YEARLY SUMMARY</div>
-      <div class="resumen-grid" id="resumenGrid"></div>
-    </div>
-  </section>
+  <div class="year-strip" id="yearStrip"></div>
 
-  <footer class="quote" contenteditable="true" id="footerQuote">Every emotion is information. Every day is a chance to choose better.</footer>
+  <div class="summary-row" id="summaryRow"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -291,44 +277,37 @@
 <script>
 /* ---------- CONFIG ---------- */
 const MOOD_STATES = [
-  { key:'amazing',       label:'Amazing',        emoji:'🙂', color:'var(--c-amazing)',       pale:'var(--c-amazing-pale)' },
-  { key:'good',           label:'Good',           emoji:'🙂', color:'var(--c-good)',           pale:'var(--c-good-pale)' },
-  { key:'neutral',        label:'Neutral',        emoji:'😐', color:'var(--c-neutral)',        pale:'var(--c-neutral-pale)' },
-  { key:'difficult',      label:'Difficult',      emoji:'☹️', color:'var(--c-difficult)',      pale:'var(--c-difficult-pale)' },
-  { key:'verydifficult',  label:'Very difficult', emoji:'☹️', color:'var(--c-verydifficult)',  pale:'var(--c-verydifficult-pale)' },
+  { key:'amazing',       label:'Genial',        emoji:'🙂', color:'var(--c-amazing)',       pale:'var(--c-amazing-pale)' },
+  { key:'good',          label:'Bien',          emoji:'🙂', color:'var(--c-good)',          pale:'var(--c-good-pale)' },
+  { key:'neutral',       label:'Neutral',       emoji:'😐', color:'var(--c-neutral)',       pale:'var(--c-neutral-pale)' },
+  { key:'difficult',     label:'Dificil',       emoji:'☹️', color:'var(--c-difficult)',     pale:'var(--c-difficult-pale)' },
+  { key:'verydifficult', label:'Muy dificil',   emoji:'☹️', color:'var(--c-verydifficult)', pale:'var(--c-verydifficult-pale)' },
 ];
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 
 /* ---------- STATE ---------- */
-let moodData = {};        // { monthIndex: stateIndex }
+let moodData = {};          // { monthIndex: stateIndex }
+let currentMonth = new Date().getMonth();
 
 /* ---------- STORAGE HELPERS ---------- */
 async function loadAll(){
   moodData = await safeGet('mood-data-v1', {});
-
   const focusWord = await safeGet('focus-word-v1', null);
   if(focusWord) document.getElementById('focusWord').innerText = focusWord;
-  const moodSub = await safeGet('mood-subtitle-v1', null);
-  if(moodSub) document.getElementById('moodSubtitle').innerText = moodSub;
-  const footer = await safeGet('footer-quote-v1', null);
-  if(footer) document.getElementById('footerQuote').innerText = footer;
 }
-
 async function safeGet(key, fallback){
   try{
     const res = await window.storage.get(key, false);
     if(!res) return fallback;
     return JSON.parse(res.value);
-  }catch(e){
-    return fallback;
-  }
+  }catch(e){ return fallback; }
 }
 async function safeSet(key, value){
   try{
     await window.storage.set(key, JSON.stringify(value), false);
   }catch(e){
     console.error('storage error', e);
-    showToast('Could not save. Please try again.');
+    showToast('Could not save.');
   }
 }
 
@@ -339,74 +318,93 @@ function showToast(msg){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1600);
 }
 
-/* ---------- RENDER: MOOD TABLE ---------- */
-function renderMoodTable(){
-  const table = document.getElementById('moodTable');
-  let html = '<tr><th></th>' + MONTHS.map(m=>`<th>${m}</th>`).join('') + '</tr>';
+/* ---------- RENDER: MONTH LABEL ---------- */
+function renderMonthLabel(){
+  document.getElementById('monthLabel').textContent = MONTHS[currentMonth];
+}
 
-  MOOD_STATES.forEach((state, sIdx)=>{
-    html += '<tr>';
-    html += `<td class="row-label"><span class="row-dot" style="background:${state.pale}">${state.emoji}</span>${state.label}</td>`;
-    MONTHS.forEach((m, mIdx)=>{
-      const active = moodData[mIdx] === sIdx;
-      const bg = active ? state.color : state.pale;
-      html += `<td><button class="mood-cell" style="background:${bg}" data-month="${mIdx}" data-state="${sIdx}" title="${m} — ${state.label}"></button></td>`;
-    });
-    html += '</tr>';
-  });
-  table.innerHTML = html;
+/* ---------- RENDER: MOOD PICKER (current month) ---------- */
+function renderMoodPicker(){
+  const el = document.getElementById('moodPicker');
+  el.innerHTML = MOOD_STATES.map((s,i)=>{
+    const active = moodData[currentMonth] === i;
+    return `<button class="mood-option${active?' active':''}" data-state="${i}" style="${active?`background:${s.pale};`:''}">
+      <span class="dot" style="background:${s.color}"></span>
+      <span>${s.label}</span>
+    </button>`;
+  }).join('');
 
-  table.querySelectorAll('.mood-cell').forEach(btn=>{
+  el.querySelectorAll('.mood-option').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
-      const m = parseInt(btn.dataset.month);
       const s = parseInt(btn.dataset.state);
-      if(moodData[m] === s){
-        delete moodData[m];
+      if(moodData[currentMonth] === s){
+        delete moodData[currentMonth];
       }else{
-        moodData[m] = s;
+        moodData[currentMonth] = s;
       }
       await safeSet('mood-data-v1', moodData);
-      renderMoodTable();
-      renderResumen();
+      renderMoodPicker();
+      renderYearStrip();
+      renderSummary();
     });
   });
 }
 
-/* ---------- RENDER: LEGEND ---------- */
-function renderLegend(){
-  const el = document.getElementById('legend');
-  el.innerHTML = MOOD_STATES.map(s=>
-    `<div class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.label}</div>`
-  ).join('');
+/* ---------- RENDER: YEAR STRIP ---------- */
+function renderYearStrip(){
+  const el = document.getElementById('yearStrip');
+  el.innerHTML = MONTHS.map((m,i)=>{
+    const stateIdx = moodData[i];
+    const bg = stateIdx !== undefined ? MOOD_STATES[stateIdx].color : 'var(--cream-2)';
+    const marker = i === currentMonth ? ' current-marker' : '';
+    return `<div class="cell${marker}" data-month="${i}" style="background:${bg}" title="${m}"></div>`;
+  }).join('');
+
+  el.querySelectorAll('.cell').forEach(cell=>{
+    cell.addEventListener('click', ()=>{
+      currentMonth = parseInt(cell.dataset.month);
+      renderMonthLabel();
+      renderMoodPicker();
+      renderYearStrip();
+    });
+  });
 }
 
-/* ---------- RENDER: YEARLY SUMMARY ---------- */
-function renderResumen(){
+/* ---------- RENDER: SUMMARY ---------- */
+function renderSummary(){
   const counts = MOOD_STATES.map((_,i)=>Object.values(moodData).filter(v=>v===i).length);
-  const el = document.getElementById('resumenGrid');
-  el.innerHTML = MOOD_STATES.map((s,i)=>{
-    const count = counts[i];
-    const pct = Math.round((count/12)*100);
-    return `<div class="resumen-card" style="border-color:${s.color}">
-      <div class="rc-face">${s.emoji}</div>
-      <div class="rc-num" style="color:${s.color}">${count}</div>
-      <div class="rc-label">MONTHS<br>${s.label.toUpperCase()}</div>
-      <div class="rc-pct">${pct}%</div>
-    </div>`;
-  }).join('');
+  const el = document.getElementById('summaryRow');
+  el.innerHTML = MOOD_STATES.map((s,i)=>`
+    <div class="summary-item">
+      <div class="s-emoji">${s.emoji}</div>
+      <div class="s-num" style="color:${s.color}">${counts[i]}</div>
+      <div class="s-label">${s.label.toUpperCase()}</div>
+    </div>
+  `).join('');
 }
+
+/* ---------- MONTH NAV ---------- */
+document.getElementById('prevMonth').addEventListener('click', ()=>{
+  currentMonth = (currentMonth + 11) % 12;
+  renderMonthLabel(); renderMoodPicker(); renderYearStrip();
+});
+document.getElementById('nextMonth').addEventListener('click', ()=>{
+  currentMonth = (currentMonth + 1) % 12;
+  renderMonthLabel(); renderMoodPicker(); renderYearStrip();
+});
 
 /* ---------- RESET ---------- */
 document.getElementById('resetMoodBtn').addEventListener('click', async ()=>{
-  if(confirm("Are you sure you want to reset this year's mood tracker? This can't be undone.")){
+  if(confirm("Reset this year's mood tracker? This can't be undone.")){
     moodData = {};
     await safeSet('mood-data-v1', moodData);
-    renderMoodTable();
-    renderResumen();
-    showToast('Mood tracker reset');
+    renderMoodPicker();
+    renderYearStrip();
+    renderSummary();
+    showToast('Tracker reset');
   }
 });
 
@@ -418,15 +416,14 @@ function bindEditable(id, storageKey){
   });
 }
 bindEditable('focusWord', 'focus-word-v1');
-bindEditable('moodSubtitle', 'mood-subtitle-v1');
-bindEditable('footerQuote', 'footer-quote-v1');
 
 /* ---------- INIT ---------- */
 (async function init(){
   await loadAll();
-  renderMoodTable();
-  renderLegend();
-  renderResumen();
+  renderMonthLabel();
+  renderMoodPicker();
+  renderYearStrip();
+  renderSummary();
 })();
 </script>
 </body>

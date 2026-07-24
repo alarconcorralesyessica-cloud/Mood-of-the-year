@@ -277,11 +277,11 @@
 <script>
 /* ---------- CONFIG ---------- */
 const MOOD_STATES = [
-  { key:'amazing',       label:'Genial',        emoji:'🙂', color:'var(--c-amazing)',       pale:'var(--c-amazing-pale)' },
-  { key:'good',          label:'Bien',          emoji:'🙂', color:'var(--c-good)',          pale:'var(--c-good-pale)' },
+  { key:'amazing',       label:'Amazing',        emoji:'🙂', color:'var(--c-amazing)',       pale:'var(--c-amazing-pale)' },
+  { key:'good',          label:'Good',          emoji:'🙂', color:'var(--c-good)',          pale:'var(--c-good-pale)' },
   { key:'neutral',       label:'Neutral',       emoji:'😐', color:'var(--c-neutral)',       pale:'var(--c-neutral-pale)' },
-  { key:'difficult',     label:'Dificil',       emoji:'☹️', color:'var(--c-difficult)',     pale:'var(--c-difficult-pale)' },
-  { key:'verydifficult', label:'Muy dificil',   emoji:'☹️', color:'var(--c-verydifficult)', pale:'var(--c-verydifficult-pale)' },
+  { key:'difficult',     label:'Difficult',       emoji:'☹️', color:'var(--c-difficult)',     pale:'var(--c-difficult-pale)' },
+  { key:'verydifficult', label:'Very difficult',   emoji:'☹️', color:'var(--c-verydifficult)', pale:'var(--c-verydifficult-pale)' },
 ];
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 
@@ -397,15 +397,13 @@ document.getElementById('nextMonth').addEventListener('click', ()=>{
 });
 
 /* ---------- RESET ---------- */
-document.getElementById('resetMoodBtn').addEventListener('click', async ()=>{
-  if(confirm("Reset this year's mood tracker? This can't be undone.")){
+document.getElementById('resetMoodBtn').addEventListener('click', async () => {
     moodData = {};
     await safeSet('mood-data-v1', moodData);
     renderMoodPicker();
     renderYearStrip();
     renderSummary();
     showToast('Tracker reset');
-  }
 });
 
 /* ---------- EDITABLE TEXT PERSISTENCE ---------- */

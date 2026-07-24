@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood & Vision Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f6f1e7;
+    --cream-2:#efe8d9;
+    --ink:#2f2a22;
+    --ink-soft:#5c5546;
+    --gold:#a9895f;
+    --gold-line:#d8c9a8;
+
+    --c-increible:#6f7f52;
+    --c-increible-pale:#dde1cd;
+    --c-bien:#a2a172;
+    --c-bien-pale:#e4e2c9;
+    --c-neutral:#c7ae86;
+    --c-neutral-pale:#ece2ce;
+    --c-dificil:#c17a5e;
+    --c-dificil-pale:#ecd8ce;
+    --c-muydificil:#6d1f28;
+    --c-muydificil-pale:#e6d7d6;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    padding:28px;
+  }
+  .app{
+    max-width:1500px;
+    margin:0 auto;
+    background:var(--cream);
+    border:1px solid var(--gold-line);
+    border-radius:6px;
+    padding:34px;
+  }
+  .masthead{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .masthead .focus-label{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--ink-soft);
+  }
+  .masthead .focus-word{
+    font-family:'Caveat',cursive;
+    font-size:34px;
+    color:var(--ink);
+    outline:none;
+  }
+  .masthead .heart-inline{
+    display:inline-block;
+    margin-top:2px;
+    color:var(--ink-soft);
+  }
+
+  .grid-columns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:26px;
+  }
+  @media (max-width:980px){
+    .grid-columns{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    border:1px solid var(--gold-line);
+    border-radius:6px;
+    padding:26px;
+    position:relative;
+    background:var(--cream);
+  }
+
+  .panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:6px;
+  }
+  .panel-header h1{
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    letter-spacing:1px;
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .panel-header h1 .spark{font-size:16px; color:var(--gold);}
+
+  .heart-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--ink-soft);
+    padding:4px;
+    transition:transform .15s ease, color .15s ease;
+  }
+  .heart-btn:hover{ color:#8a3d3d; transform:scale(1.12); }
+  .heart-btn svg{ width:22px; height:22px; display:block; }
+
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:2px 0 14px;
+    outline:none;
+  }
+  .hr-deco{
+    display:flex; align-items:center; gap:10px;
+    color:var(--gold);
+    margin:6px 0 20px;
+  }
+  .hr-deco::before, .hr-deco::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--gold-line);
+  }
+
+  .box{
+    border:1px solid var(--gold-line);
+    border-radius:6px;
+    padding:18px;
+    background:rgba(255,255,255,0.25);
+  }
+
+  .box-title{
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  /* MOOD GRID */
+  .mood-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:6px;
+  }
+  .mood-table th{
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+    padding-bottom:6px;
+  }
+  .mood-table td.row-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    white-space:nowrap;
+    padding-right:8px;
+  }
+  .row-dot{
+    width:26px; height:26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+    flex:none;
+  }
+  .mood-cell{
+    width:28px; height:28px;
+    border-radius:6px;
+    cursor:pointer;
+    border:none;
+    padding:0;
+    transition:transform .1s ease, filter .15s ease;
+  }
+  .mood-cell:hover{ filter:brightness(0.93); transform:scale(1.06); }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--gold-line);
+    font-size:13px;
+  }
+  .legend-item{ display:flex; align-items:center; gap:7px; }
+  .legend-dot{ width:12px; height:12px; border-radius:50%; }
+
+  /* HIGHLIGHTS */
+  .highlights{ margin-top:22px; }
+  .highlights-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+    margin-top:12px;
+  }
+  @media (max-width:700px){ .highlights-grid{grid-template-columns:repeat(2,1fr);} }
+  .highlight-item{ text-align:center; }
+  .highlight-item .hi-icon{ font-size:20px; color:var(--gold); }
+  .highlight-item .hi-text{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:8px 0 10px;
+    outline:none;
+    min-height:32px;
+  }
+  .hi-circle{
+    width:88px; height:88px;
+    border-radius:50%;
+    margin:0 auto;
+    background-size:cover;
+    background-position:center;
+    cursor:pointer;
+    border:1px solid var(--gold-line);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft);
+    font-size:11px;
+    background-color:var(--cream-2);
+    position:relative;
+    overflow:hidden;
+  }
+  .hi-circle:hover::after{
+    content:"editar";
+    position:absolute; inset:0;
+    background:rgba(0,0,0,0.35);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px;
+  }
+
+  /* VISION GRID */
+  .vision-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:24px;
+  }
+  .vision-cell{
+    aspect-ratio:1/0.85;
+    border-radius:6px;
+    border:1px solid var(--gold-line);
+    cursor:pointer;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    background-color:var(--cream-2);
+    transition:transform .15s ease;
+  }
+  .vision-cell:hover{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,0.12); }
+  .vision-cell.empty{
+    align-items:center; justify-content:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    flex-direction:column;
+    gap:6px;
+  }
+  .vision-cell.empty .plus{ font-size:26px; color:var(--gold); }
+  .vision-cell .caption{
+    width:100%;
+    background:linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0));
+    color:#fff;
+    font-size:13px;
+    padding:16px 12px 10px;
+    text-align:center;
+    font-family:'Playfair Display',serif;
+  }
+  .vision-cell.note{
+    background:#efe6cf;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .vision-cell.note .caption{
+    background:none;
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.4;
+  }
+  .vision-cell .edit-badge{
+    position:absolute; top:8px; right:8px;
+    background:rgba(255,255,255,0.85);
+    border-radius:50%;
+    width:24px; height:24px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px;
+    opacity:0;
+    transition:opacity .15s ease;
+  }
+  .vision-cell:hover .edit-badge{ opacity:1; }
+
+  /* RESUMEN */
+  .resumen-title{
+    font-size:11px; letter-spacing:2px; color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .resumen-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+  }
+  @media (max-width:700px){ .resumen-grid{grid-template-columns:repeat(2,1fr);} }
+  .resumen-card{
+    border:1px solid var(--gold-line);
+    border-radius:6px;
+    text-align:center;
+    padding:14px 6px;
+  }
+  .resumen-card .rc-face{ font-size:18px; }
+  .resumen-card .rc-num{
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    margin:6px 0 2px;
+  }
+  .resumen-card .rc-label{
+    font-size:9px;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+  }
+  .resumen-card .rc-pct{ font-size:13px; margin-top:6px; }
+
+  footer.quote{
+    margin-top:26px;
+    text-align:center;
+    padding:16px;
+    border:1px solid var(--gold-line);
+    border-radius:6px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:15px;
+    outline:none;
+  }
+
+  /* MODAL */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(30,26,20,0.55);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:var(--cream);
+    border-radius:8px;
+    border:1px solid var(--gold-line);
+    width:100%; max-width:420px;
+    padding:24px;
+  }
+  .modal h3{
+    font-family:'Playfair Display',serif;
+    margin:0 0 14px;
+    font-size:19px;
+  }
+  .modal label{
+    display:block;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:12px 0 5px;
+  }
+  .modal input, .modal textarea{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--gold-line);
+    border-radius:5px;
+    font-family:'Jost',sans-serif;
+    font-size:14px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .modal textarea{ resize:vertical; min-height:56px; }
+  .modal-actions{
+    display:flex;
+    gap:8px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:none;
+    border-radius:5px;
+    padding:9px 14px;
+    font-size:13px;
+    cursor:pointer;
+    font-family:'Jost',sans-serif;
+  }
+  .btn-primary{ background:var(--ink); color:#fff; }
+  .btn-secondary{ background:var(--cream-2); color:var(--ink); border:1px solid var(--gold-line); }
+  .btn-danger{ background:#8a3d3d; color:#fff; }
+  .btn:hover{ filter:brightness(1.08); }
+
+  .toast{
+    position:fixed;
+    bottom:24px; left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:20px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:60;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="masthead">
+    <div class="focus-label">FOCUSED ON</div>
+    <div class="focus-word" contenteditable="true" id="focusWord">my best version</div>
+    <div class="heart-inline">♡</div>
+  </div>
+
+  <div class="grid-columns">
+
+    <!-- MOOD PANEL -->
+    <section class="panel">
+      <div class="panel-header">
+        <h1><span id="moodTitle" contenteditable="true">MOOD</span> <span class="spark">✦</span></h1>
+        <button class="heart-btn" id="resetMoodBtn" title="Reiniciar estado de ánimo del año">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.1 2.3 4.5 6 4c2.2-.3 4 1 6 3.2C14 5 15.8 3.7 18 4c3.7.5 5.5 4.1 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="subtitle" contenteditable="true" id="moodSubtitle">This year, my energy is my guide..</div>
+      <div class="hr-deco">✦</div>
+
+      <div class="box">
+        <div class="box-title">MY MOOD BY MONTH</div>
+        <div style="overflow-x:auto;">
+          <table class="mood-table" id="moodTable"></table>
+        </div>
+      </div>
+
+      <div class="legend" id="legend"></div>
+
+      <div class="highlights">
+        <div class="box-title">✦ MY HIGHLIGHTS OF THE YEAR</div>
+        <div class="highlights-grid" id="highlightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VISION PANEL -->
+    <section class="panel">
+      <div class="panel-header">
+        <h1 id="visionTitle" contenteditable="true">VISION SPACE</h1>
+        <button class="heart-btn" id="resetVisionBtn" title="Reiniciar vision space">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.1 2.3 4.5 6 4c2.2-.3 4 1 6 3.2C14 5 15.8 3.7 18 4c3.7.5 5.5 4.1 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+      </div>
+
+      <div class="vision-grid" id="visionGrid"></div>
+
+      <div class="resumen-title">ANNUAL SUMMARY</div>
+      <div class="resumen-grid" id="resumenGrid"></div>
+    </section>
+
+  </div>
+
+  <footer class="quote" contenteditable="true" id="footerQuote">Every emotion is information. Every day is an opportunity to choose better.</footer>
+</div>
+
+<!-- VISION EDIT MODAL -->
+<div class="modal-overlay" id="visionModal">
+  <div class="modal">
+    <h3>Editar espacio</h3>
+    <label>Enlace de la imagen (URL)</label>
+    <input type="text" id="visionUrlInput" placeholder="https://...">
+    <label>Texto / frase (opcional, se muestra si no hay imagen)</label>
+    <textarea id="visionCaptionInput" placeholder="Escribe una frase inspiradora..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="visionSaveBtn">Guardar</button>
+      <button class="btn btn-danger" id="visionClearBtn">Quitar</button>
+      <button class="btn btn-secondary" id="visionCancelBtn">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- HIGHLIGHT EDIT MODAL -->
+<div class="modal-overlay" id="highlightModal">
+  <div class="modal">
+    <h3>Editar highlight</h3>
+    <label>Enlace de la imagen (URL)</label>
+    <input type="text" id="highlightUrlInput" placeholder="https://...">
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="highlightSaveBtn">Guardar</button>
+      <button class="btn btn-danger" id="highlightClearBtn">Quitar</button>
+      <button class="btn btn-secondary" id="highlightCancelBtn">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- CONFIG ---------- */
+const MOOD_STATES = [
+  { key:'increible',  label:'Incredible',   emoji:'🙂', color:'var(--c-increible)',  pale:'var(--c-increible-pale)' },
+  { key:'bien',        label:'Good',        emoji:'🙂', color:'var(--c-bien)',        pale:'var(--c-bien-pale)' },
+  { key:'neutral',     label:'Neutral',     emoji:'😐', color:'var(--c-neutral)',     pale:'var(--c-neutral-pale)' },
+  { key:'dificil',     label:'Difficult',     emoji:'☹️', color:'var(--c-dificil)',     pale:'var(--c-dificil-pale)' },
+  { key:'muydificil',  label:'Very difficult', emoji:'☹️', color:'var(--c-muydificil)',  pale:'var(--c-muydificil-pale)' },
+];
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+const HIGHLIGHT_DEFS = [
+  { icon:'☀', text:'Moments that made me happy' },
+  { icon:'❧', text:'Lessons that transformed me' },
+  { icon:'⚑', text:'Challenges I overcame' },
+  { icon:'☼', text:'Small victories that made me grow' },
+  { icon:'♡', text:'People who made their mark this year' },
+];
+
+const VISION_COUNT = 9;
+
+/* ---------- STATE ---------- */
+let moodData = {};        // { monthIndex: stateIndex }
+let visionData = [];      // [{url, caption}]
+let highlightData = [];   // [{url}]
+
+/* ---------- STORAGE HELPERS ---------- */
+async function loadAll(){
+  moodData = await safeGet('mood-data-v1', {});
+  visionData = await safeGet('vision-data-v1', Array.from({length:VISION_COUNT}, ()=>({url:'',caption:''})));
+  highlightData = await safeGet('highlight-data-v1', Array.from({length:HIGHLIGHT_DEFS.length}, ()=>({url:''})));
+
+  const focusWord = await safeGet('focus-word-v1', null);
+  if(focusWord) document.getElementById('focusWord').innerText = focusWord;
+  const moodSub = await safeGet('mood-subtitle-v1', null);
+  if(moodSub) document.getElementById('moodSubtitle').innerText = moodSub;
+  const footer = await safeGet('footer-quote-v1', null);
+  if(footer) document.getElementById('footerQuote').innerText = footer;
+}
+
+async function safeGet(key, fallback){
+  try{
+    const res = await window.storage.get(key, false);
+    if(!res) return fallback;
+    return JSON.parse(res.value);
+  }catch(e){
+    return fallback;
+  }
+}
+async function safeSet(key, value){
+  try{
+    await window.storage.set(key, JSON.stringify(value), false);
+  }catch(e){
+    console.error('storage error', e);
+    showToast('No se pudo guardar. Intenta de nuevo.');
+  }
+}
+
+/* ---------- TOAST ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+}
+
+/* ---------- RENDER: MOOD TABLE ---------- */
+function renderMoodTable(){
+  const table = document.getElementById('moodTable');
+  let html = '<tr><th></th>' + MONTHS.map(m=>`<th>${m}</th>`).join('') + '</tr>';
+
+  MOOD_STATES.forEach((state, sIdx)=>{
+    html += '<tr>';
+    html += `<td class="row-label"><span class="row-dot" style="background:${state.pale}">${state.emoji}</span>${state.label}</td>`;
+    MONTHS.forEach((m, mIdx)=>{
+      const active = moodData[mIdx] === sIdx;
+      const bg = active ? state.color : state.pale;
+      html += `<td><button class="mood-cell" style="background:${bg}" data-month="${mIdx}" data-state="${sIdx}" title="${m} — ${state.label}"></button></td>`;
+    });
+    html += '</tr>';
+  });
+  table.innerHTML = html;
+
+  table.querySelectorAll('.mood-cell').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const m = parseInt(btn.dataset.month);
+      const s = parseInt(btn.dataset.state);
+      if(moodData[m] === s){
+        delete moodData[m];
+      }else{
+        moodData[m] = s;
+      }
+      await safeSet('mood-data-v1', moodData);
+      renderMoodTable();
+      renderResumen();
+    });
+  });
+}
+
+/* ---------- RENDER: LEGEND ---------- */
+function renderLegend(){
+  const el = document.getElementById('legend');
+  el.innerHTML = MOOD_STATES.map(s=>
+    `<div class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.label}</div>`
+  ).join('');
+}
+
+/* ---------- RENDER: RESUMEN ANUAL ---------- */
+function renderResumen(){
+  const counts = MOOD_STATES.map((_,i)=>Object.values(moodData).filter(v=>v===i).length);
+  const el = document.getElementById('resumenGrid');
+  el.innerHTML = MOOD_STATES.map((s,i)=>{
+    const count = counts[i];
+    const pct = Math.round((count/12)*100);
+    return `<div class="resumen-card" style="border-color:${s.color}">
+      <div class="rc-face">${s.emoji}</div>
+      <div class="rc-num" style="color:${s.color}">${count}</div>
+      <div class="rc-label">MESES<br>${s.label.toUpperCase()}</div>
+      <div class="rc-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- RENDER: VISION GRID ---------- */
+let editingVisionIdx = null;
+
+function renderVisionGrid(){
+  const el = document.getElementById('visionGrid');
+  el.innerHTML = '';
+  visionData.forEach((cell, idx)=>{
+    const div = document.createElement('div');
+    if(cell.url){
+      div.className = 'vision-cell';
+      div.style.backgroundImage = `url("${cell.url}")`;
+      div.innerHTML = cell.caption ? `<div class="caption">${escapeHTML(cell.caption)}</div><div class="edit-badge">✎</div>` : `<div class="edit-badge">✎</div>`;
+    } else if(cell.caption){
+      div.className = 'vision-cell note';
+      div.innerHTML = `<div class="caption">${escapeHTML(cell.caption)}</div><div class="edit-badge">✎</div>`;
+    } else {
+      div.className = 'vision-cell empty';
+      div.innerHTML = `<div class="plus">+</div><div>Agregar imagen o frase</div>`;
+    }
+    div.addEventListener('click', ()=> openVisionModal(idx));
+    el.appendChild(div);
+  });
+}
+
+function openVisionModal(idx){
+  editingVisionIdx = idx;
+  const cell = visionData[idx];
+  document.getElementById('visionUrlInput').value = cell.url || '';
+  document.getElementById('visionCaptionInput').value = cell.caption || '';
+  document.getElementById('visionModal').classList.add('open');
+}
+function closeVisionModal(){
+  document.getElementById('visionModal').classList.remove('open');
+  editingVisionIdx = null;
+}
+
+document.getElementById('visionSaveBtn').addEventListener('click', async ()=>{
+  if(editingVisionIdx === null) return;
+  const url = document.getElementById('visionUrlInput').value.trim();
+  const caption = document.getElementById('visionCaptionInput').value.trim();
+  visionData[editingVisionIdx] = { url, caption };
+  await safeSet('vision-data-v1', visionData);
+  renderVisionGrid();
+  closeVisionModal();
+  showToast('Guardado ✓');
+});
+document.getElementById('visionClearBtn').addEventListener('click', async ()=>{
+  if(editingVisionIdx === null) return;
+  visionData[editingVisionIdx] = { url:'', caption:'' };
+  await safeSet('vision-data-v1', visionData);
+  renderVisionGrid();
+  closeVisionModal();
+});
+document.getElementById('visionCancelBtn').addEventListener('click', closeVisionModal);
+
+/* ---------- RENDER: HIGHLIGHTS ---------- */
+let editingHighlightIdx = null;
+
+function renderHighlights(){
+  const el = document.getElementById('highlightsGrid');
+  el.innerHTML = '';
+  HIGHLIGHT_DEFS.forEach((def, idx)=>{
+    const data = highlightData[idx] || {url:''};
+    const wrap = document.createElement('div');
+    wrap.className = 'highlight-item';
+    wrap.innerHTML = `
+      <div class="hi-icon">${def.icon}</div>
+      <div class="hi-text" contenteditable="true" data-idx="${idx}">${escapeHTML(def.customText || def.text)}</div>
+      <div class="hi-circle" data-idx="${idx}" style="${data.url ? `background-image:url('${data.url}')` : ''}">${data.url ? '' : '+ foto'}</div>
+    `;
+    el.appendChild(wrap);
+  });
+
+  el.querySelectorAll('.hi-circle').forEach(circle=>{
+    circle.addEventListener('click', ()=> openHighlightModal(parseInt(circle.dataset.idx)));
+  });
+}
+
+function openHighlightModal(idx){
+  editingHighlightIdx = idx;
+  document.getElementById('highlightUrlInput').value = (highlightData[idx] && highlightData[idx].url) || '';
+  document.getElementById('highlightModal').classList.add('open');
+}
+function closeHighlightModal(){
+  document.getElementById('highlightModal').classList.remove('open');
+  editingHighlightIdx = null;
+}
+document.getElementById('highlightSaveBtn').addEventListener('click', async ()=>{
+  if(editingHighlightIdx === null) return;
+  const url = document.getElementById('highlightUrlInput').value.trim();
+  highlightData[editingHighlightIdx] = { url };
+  await safeSet('highlight-data-v1', highlightData);
+  renderHighlights();
+  closeHighlightModal();
+  showToast('Guardado ✓');
+});
+document.getElementById('highlightClearBtn').addEventListener('click', async ()=>{
+  if(editingHighlightIdx === null) return;
+  highlightData[editingHighlightIdx] = { url:'' };
+  await safeSet('highlight-data-v1', highlightData);
+  renderHighlights();
+  closeHighlightModal();
+});
+document.getElementById('highlightCancelBtn').addEventListener('click', closeHighlightModal);
+
+/* ---------- RESETS ---------- */
+document.getElementById('resetMoodBtn').addEventListener('click', async ()=>{
+  if(confirm('Are you sure you want to reset your mood for the year? This action cannot be undone.')){
+    moodData = {};
+    await safeSet('mood-data-v1', moodData);
+    renderMoodTable();
+    renderResumen();
+    showToast('Mood reset');
+  }
+});
+
+document.getElementById('resetVisionBtn').addEventListener('click', async ()=>{
+  if(confirm('Are you sure you want to reset your Vision Space? All images and text will be deleted.')){
+    visionData = Array.from({length:VISION_COUNT}, ()=>({url:'',caption:''}));
+    await safeSet('vision-data-v1', visionData);
+    renderVisionGrid();
+    showToast('Vision Space restarted');
+  }
+});
+
+/* ---------- EDITABLE TEXT PERSISTENCE ---------- */
+function bindEditable(id, storageKey){
+  const el = document.getElementById(id);
+  el.addEventListener('blur', async ()=>{
+    await safeSet(storageKey, el.innerText.trim());
+  });
+}
+bindEditable('focusWord', 'focus-word-v1');
+bindEditable('moodSubtitle', 'mood-subtitle-v1');
+bindEditable('footerQuote', 'footer-quote-v1');
+
+/* ---------- UTIL ---------- */
+function escapeHTML(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------- INIT ---------- */
+(async function init(){
+  await loadAll();
+  renderMoodTable();
+  renderLegend();
+  renderResumen();
+  renderVisionGrid();
+  renderHighlights();
+})();
+</script>
+</body>
+</html>
